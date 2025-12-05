@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar glass">
+        <div class="logo">SkillSwap Hub</div>
+        <ul class="nav-links">
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('explore')">Explore</a></li>
+            <li><a onclick="showPage('aiTools')">AI Tools</a></li>
+            <li><a onclick="showPage('share')">Share</a></li>
+            <li><a onclick="showPage('profile')">Profile</a></li>
+            <li><a onclick="showPage('about')">About</a></li>
+            <li><a onclick="showPage('contact')">Contact</a></li>
+        
+            <!-- Login & Logout buttons -->
+            <li id="loginNav"><a href="login.html">Login</a></li>
+            <li id="logoutNav" style="display:none;"><a onclick="logoutUser()" style="cursor:pointer;">Logout</a></li>
+        </ul>
+        
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section id="home" class="page fade-in">
+        <div class="hero fade-up">
+            <h1>Welcome to SkillSwap Hub</h1>
+            <p>A community-driven platform to explore resources, share knowledge, and use AI tools for learning.</p>
+        </div>
+
+        <div class="features-container card-container fade-in">
+            <div class="glass feature-card">
+                <h3>Explore Resources</h3>
+                <p>Browse community-added learning resources.</p>
+            </div>
+
+            <div class="glass feature-card">
+                <h3>AI Tools</h3>
+                <p>Try powerful AI tools for coding, art, music and more.</p>
+            </div>
+
+            <div class="glass feature-card">
+                <h3>Share Your Knowledge</h3>
+                <p>Contribute tutorials and links to help others grow.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPLORE SECTION -->
+    <section id="explore" class="page" style="display:none;">
+        <h2 class="section-title">Explore Resources</h2>
+
+        <p class="explore-intro">
+            Browse resources shared by the community.  
+            Use search, filters and sorting to find what you need.
+        </p>
+
+        <input id="searchInput" class="input glass" placeholder="Search..." oninput="renderResources()">
+
+        <div class="explore-filter-container glass">
+            <button class="explore-filter-btn active" onclick="filterExplore('all')">All</button>
+            <button class="explore-filter-btn" onclick="filterExplore('Coding')">Coding</button>
+            <button class="explore-filter-btn" onclick="filterExplore('Baking')">Baking</button>
+            <button class="explore-filter-btn" onclick="filterExplore('Art')">Art</button>
+            <button class="explore-filter-btn" onclick="filterExplore('AI Tools')">AI Tools</button>
+        </div>
+
+        <select id="sortSelect" class="input glass" onchange="renderResources()">
+            <option value="default">Sort By</option>
+            <option value="az">A → Z</option>
+            <option value="za">Z → A</option>
+            <option value="category">Category</option>
+            <option value="newest">Newest First</option>
+        </select>
+
+        <div id="resourceContainer" class="card-container"></div>
+    </section>
+
+    <!-- AI TOOLS SECTION -->
+    <section id="aiTools" class="page" style="display:none;">
+        <h2 class="section-title">AI Tools</h2>
+
+        <div id="aiToolsContainer" class="card-container"></div>
+    </section>
+
+    <!-- SHARE RESOURCE -->
+    <section id="share" class="page" style="display:none;">
+        <h2 class="section-title">Share a Resource</h2>
+
+        <div class="glass form-box">
+            <input id="resTitle" class="input glass" placeholder="Resource Title">
+            <input id="resLink" class="input glass" placeholder="Resource Link">
+            <textarea id="resDesc" class="input glass" placeholder="Description"></textarea>
+
+            <select id="resCategory" class="input glass">
+                <option value="">Choose Category</option>
+                <option value="Coding">Coding</option>
+                <option value="Baking">Baking</option>
+                <option value="Art">Art</option>
+                <option value="AI Tools">AI Tools</option>
+            </select>
+
+            <button class="primary-btn" onclick="addResource()">Submit</button>
+        </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile" class="page" style="display:none;">
+        <h2 class="section-title">Your Profile</h2>
+        <div id="profileBox" class="glass profile-preview"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="page" style="display:none;">
+        <h2 class="section-title">About</h2>
+
+        <div class="glass about-box">
+            <p>
+                SkillSwap Hub is a collaborative platform where users share learning resources  
+                and discover AI-powered tools to support their development.
+            </p>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="page" style="display:none;">
+        <h2 class="section-title">Contact</h2>
+
+        <div class="glass form-box">
+            <input class="input glass" placeholder="Your Name">
+            <input class="input glass" placeholder="Your Email">
+            <textarea class="input glass" placeholder="Your Message"></textarea>
+
+            <button class="primary-btn">Send</button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

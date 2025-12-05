@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - SkillSwap Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <section class="page fade-in" style="max-width: 500px; margin: 60px auto;">
+
+        <!-- BACK BUTTON -->
+        <a href="index.html" class="back-btn">← Back to Home</a>
+
+        <div class="glass form-box fade-up">
+
+            <h2 class="section-title">Create Account</h2>
+
+            <input id="signupName" class="input glass" placeholder="Full Name">
+            <input id="signupEmail" class="input glass" placeholder="Email">
+            <input id="signupPassword" type="password" class="input glass" placeholder="Password">
+            <input id="signupSkills" class="input glass" placeholder="Your Skills">
+
+            <button class="primary-btn" onclick="createAccount()">Create Account</button>
+
+            <p style="margin-top: 15px;">
+                Already have an account?
+                <a href="login.html" style="color:#ffd6ff; text-decoration: underline;">Login</a>
+            </p>
+        </div>
+
+    </section>
+
+<script>
+function createAccount() {
+    let name = document.getElementById("signupName").value.trim();
+    let email = document.getElementById("signupEmail").value.trim();
+    let pass = document.getElementById("signupPassword").value.trim();
+    let skills = document.getElementById("signupSkills").value.trim();
+
+    if (!name || !email || !pass || !skills) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    let userAccount = {
+        name,
+        email,
+        password: pass,
+        skills,
+        joined: Date.now()
+    };
+
+    localStorage.setItem("userAccount", JSON.stringify(userAccount));
+
+    alert("Account created successfully!");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SkillSwap Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <section class="page fade-in" style="max-width: 500px; margin: 60px auto;">
+
+        <!-- BACK BUTTON -->
+        <a href="index.html" class="back-btn">← Back to Home</a>
+
+        <div class="glass form-box fade-up">
+            <h2 class="section-title">Login</h2>
+
+            <input id="loginEmail" class="input glass" placeholder="Email">
+            <input id="loginPassword" type="password" class="input glass" placeholder="Password">
+
+            <button class="primary-btn" onclick="loginUser()">Login</button>
+
+            <p style="margin-top: 15px;">
+                Don’t have an account?
+                <a href="signup.html" style="color:#ffd6ff; text-decoration: underline;">Create one</a>
+            </p>
+        </div>
+
+    </section>
+
+<script>
+function loginUser() {
+    let email = document.getElementById("loginEmail").value.trim();
+    let pass = document.getElementById("loginPassword").value.trim();
+
+    let user = JSON.parse(localStorage.getItem("userAccount"));
+
+    if (!user) {
+        alert("No account found. Please sign up first.");
+        return;
+    }
+
+    if (email === user.email && pass === user.password) {
+        alert("Login successful!");
+        window.location.href = "index.html";
+    } else {
+        alert("Invalid email or password.");
+    }
+}
+</script>
+
+</body>
+</html>
